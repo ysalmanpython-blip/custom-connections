@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections — Custom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Rokkitt:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="#" id="nav-create" class="topbar-link" hidden>Create your own</a>
+  </div>
+  <div class="topbar-right" id="game-icons" hidden>
+    <button class="icon-btn" id="btn-hint" aria-label="Hint" title="Hint">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.6a6.7 6.7 0 0 0-3.8 12.2c.9.7 1.3 1.6 1.3 2.6v.2h5v-.2c0-1 .4-1.9 1.3-2.6A6.7 6.7 0 0 0 12 2.6Z"/><path d="M9.5 18.4h5v2.2a.8.8 0 0 1-.8.8h-3.4a.8.8 0 0 1-.8-.8z" fill="currentColor"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-stats" aria-label="Statistics" title="Statistics">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 20V11h6V4h6v9h6v7Z"/><path d="M9 20V11M15 20v-7"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-help" aria-label="How to play" title="How to play">
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.4 9.4a2.7 2.7 0 1 1 3.9 2.4c-.9.5-1.3 1-1.3 2v.4" stroke-linecap="round"/><circle cx="12" cy="17.1" r="1.1" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ============ EDITOR ============ -->
+<main id="editor" class="editor" hidden>
+  <h1 class="editor-title">Create a Connections puzzle</h1>
+  <p class="editor-sub">Fill in four categories of four. Pick a difficulty for each, then play it or share the link.</p>
+
+  <label class="field">
+    <span class="field-label">Puzzle title <em>(optional)</em></span>
+    <input id="puzzle-title" type="text" maxlength="60" placeholder="e.g. Movie Night #1" autocomplete="off">
+  </label>
+
+  <div id="groups"></div>
+
+  <p class="editor-error" id="editor-error" role="alert" hidden></p>
+
+  <div class="editor-actions">
+    <button class="btn btn-primary" id="btn-play">Play</button>
+    <button class="btn" id="btn-copy">Copy Link</button>
+    <button class="btn btn-text" id="btn-example">Fill with example</button>
+    <button class="btn btn-text" id="btn-clear">Clear</button>
+  </div>
+
+  <div class="share-row" id="share-row" hidden>
+    <input id="share-url" type="text" readonly>
+  </div>
+</main>
+
+<!-- ============ GAME ============ -->
+<main id="game" class="game" hidden>
+  <div class="toast-wrap" id="toasts"></div>
+  <h2 class="subtitle">Create four groups of four!</h2>
+  <div class="board" id="board"></div>
+
+  <div class="controls" id="controls">
+    <div class="mistakes">
+      <span class="mistakes-label">Mistakes Remaining:</span>
+      <span class="dots" id="dots"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-shuffle">Shuffle</button>
+      <button class="btn" id="btn-deselect" disabled>Deselect All</button>
+      <button class="btn btn-submit" id="btn-submit" disabled>Submit</button>
+    </div>
+  </div>
+  <div class="controls" id="end-controls" hidden>
+    <button class="btn btn-wide" id="btn-results">View Results</button>
+  </div>
+</main>
+
+<!-- ============ RESULTS ============ -->
+<div id="results" class="results" hidden role="dialog" aria-modal="true" aria-labelledby="results-heading">
+  <button class="results-close" id="results-close">
+    <span>Back to puzzle</span>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>
+  </button>
+  <div class="results-inner">
+    <img class="results-badge" id="results-badge" src="assets/badge.png" alt="" width="40" height="40">
+    <h2 class="results-heading" id="results-heading">Perfect!</h2>
+    <p class="results-sub" id="results-sub"></p>
+    <div class="emoji-grid" id="emoji-grid"></div>
+    <button class="btn btn-share" id="btn-share">Share Your Results</button>
+    <p class="results-foot"><a href="#" id="results-create">Create your own puzzle ›</a></p>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-backdrop" id="modal-help" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <button class="modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 class="modal-title" id="help-title">How to Play Connections</h2>
+    <p class="modal-lead">Find groups of four items that share something in common.</p>
+    <ul class="modal-list">
+      <li>Select four items and tap <strong>Submit</strong> to check if your guess is correct.</li>
+      <li>Find the groups without making 4 mistakes!</li>
+    </ul>
+    <h3 class="modal-h3">Category Examples</h3>
+    <p><strong>FISH:</strong> Bass, Flounder, Salmon, Trout</p>
+    <p><strong>FIRE ___:</strong> Ant, Drill, Island, Opal</p>
+    <p>Categories will always be more specific than "5-LETTER-WORDS," "NAMES" or "VERBS."</p>
+    <p>Each puzzle has exactly one solution. Watch out for words that seem to belong to multiple categories!</p>
+    <p>Each group is assigned a color, which will be revealed as you solve:</p>
+    <ul class="legend">
+      <li><i class="sw sw-0"></i> Straightforward</li>
+      <li><i class="sw sw-1"></i></li>
+      <li><i class="sw sw-2"></i></li>
+      <li><i class="sw sw-3"></i> Tricky</li>
+    </ul>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-hint" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="hint-title">
+    <button class="modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 class="modal-title" id="hint-title">Need a hint?</h2>
+    <p class="modal-lead">Reveal the name of the easiest unsolved category. Hints don't cost a mistake, but they'll be noted in your results.</p>
+    <div id="hint-list" class="hint-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btn-reveal-hint">Reveal a category</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modal-stats" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <button class="modal-close" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <h2 class="modal-title" id="stats-title">Statistics</h2>
+    <div class="stats-row">
+      <div class="stat"><b id="st-completed">0</b><span>Completed</span></div>
+      <div class="stat"><b id="st-win">0</b><span>Win %</span></div>
+      <div class="stat"><b id="st-perfect">0</b><span>Perfect<br>Puzzles</span></div>
+    </div>
+    <h3 class="modal-h3">Mistake Distribution</h3>
+    <div class="dist" id="dist"></div>
+    <p class="stats-note">Stats are stored on this device only.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
