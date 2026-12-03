@@ -200,6 +200,22 @@
       return { v: 1, tiles: shuffle(tiles), solved: [], selected: [], mistakes: 0, guesses: [], keys: [], hints: [], status: 'playing', recorded: false };
     },
     save() { store.set(this.key, this.S); },
+    replay() {
+      if (this.busy) return;
+      const played = (this.S && this.S.plays) || 1;
+      this.S = this.fresh();
+      this.S.plays = played + 1;
+      this.S.replay = true;            // replays don't count toward stats
+      this.save();
+      this.tileEls.clear();
+      this.board.innerHTML = '';
+      $('#results').hidden = true;
+      $('#end-controls').hidden = true;
+      $('#controls').hidden = false;
+      this.render();
+      this.fitAll();
+      window.scrollTo(0, 0);
+    },
 
     /* ----- rendering ----- */
     tileEl(t) {
@@ -399,7 +415,7 @@
 
     /* ----- stats ----- */
     recordStats() {
-      if (this.S.recorded) return;
+      if (this.S.recorded || this.S.replay) return;
       this.S.recorded = true; this.save();
       const st = store.get('cc:stats', { completed: 0, wins: 0, perfect: 0, dist: [0, 0, 0, 0, 0] });
       st.completed++;
@@ -490,6 +506,8 @@
   $('#btn-deselect').addEventListener('click', () => game.deselect());
   $('#btn-submit').addEventListener('click', () => game.submit());
   $('#btn-results').addEventListener('click', () => game.openResults());
+  $('#btn-replay').addEventListener('click', () => game.replay());
+  $('#results-replay').addEventListener('click', e => { e.preventDefault(); game.replay(); });
   $('#results-close').addEventListener('click', () => $('#results').hidden = true);
   $('#btn-share').addEventListener('click', () => game.share());
   $('#btn-help').addEventListener('click', () => openModal('#modal-help'));

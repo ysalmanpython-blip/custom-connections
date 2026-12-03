@@ -176,7 +176,7 @@ a { color: inherit; }
 .actions {
   display: flex; justify-content: center; gap: 10px; margin-top: 20px;
 }
-#end-controls { display: flex; justify-content: center; margin-top: 24px; }
+#end-controls { display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
 
 /* toast */
 .toast-wrap {
