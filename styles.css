@@ -79,6 +79,20 @@ a { color: inherit; }
   margin: 0 auto;
   padding: 110px 16px 60px;
 }
+.puzzle-title {
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; margin: -36px 0 28px;
+}
+.puzzle-title-label {
+  font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--gray); margin-bottom: 6px;
+}
+.puzzle-title-text {
+  font-family: var(--karnak); font-weight: 800; font-size: 32px; line-height: 1.1;
+  margin: 0; letter-spacing: .005em; overflow-wrap: anywhere;
+}
+.puzzle-title-text::before { content: "\201C"; }
+.puzzle-title-text::after  { content: "\201D"; }
 .subtitle {
   font-size: 16px; font-weight: 400; line-height: 24px;
   text-align: center; margin: 0 0 20px;
@@ -291,6 +305,8 @@ a { color: inherit; }
 @media (max-width: 700px) {
   .topbar { padding: 0 8px 0 16px; }
   .game { padding-top: 24px; }
+  .puzzle-title { margin: 0 0 20px; }
+  .puzzle-title-text { font-size: 26px; }
   .tile { font-size: 16px; padding: 0 4px; }
   .solved { font-size: 16px; line-height: 20px; }
   .results-close { right: 12px; }

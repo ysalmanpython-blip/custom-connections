@@ -188,6 +188,8 @@
       this.board.innerHTML = '';
       const saved = store.get(this.key, null);
       this.S = saved && saved.v === 1 ? saved : this.fresh();
+      $('#game-title').hidden = !puzzle.t;
+      $('#game-title-text').textContent = puzzle.t || '';
       this.render();
       this.fitAll();
       if (this.S.status !== 'playing') this.showEnd(false);

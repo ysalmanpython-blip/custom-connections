@@ -34,7 +34,7 @@
   <p class="editor-sub">Fill in four categories of four. Pick a difficulty for each, then play it or share the link.</p>
 
   <label class="field">
-    <span class="field-label">Puzzle title <em>(optional)</em></span>
+    <span class="field-label">Puzzle title <em>(optional — shown to players above the board, so it can double as a theme hint)</em></span>
     <input id="puzzle-title" type="text" maxlength="60" placeholder="e.g. Movie Night #1" autocomplete="off">
   </label>
 
@@ -57,6 +57,10 @@
 <!-- ============ GAME ============ -->
 <main id="game" class="game" hidden>
   <div class="toast-wrap" id="toasts"></div>
+  <div class="puzzle-title" id="game-title" hidden>
+    <span class="puzzle-title-label">Puzzle title</span>
+    <h1 class="puzzle-title-text" id="game-title-text"></h1>
+  </div>
   <h2 class="subtitle">Create four groups of four!</h2>
   <div class="board" id="board"></div>
 
