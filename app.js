@@ -359,11 +359,11 @@
               { transform: `translate(${dx * 0.5}px, ${dy * 0.5}px) scale(1.08)`, offset: 0.5 },
               { transform: 'none' },
             ],
-            { duration: 950, easing: 'cubic-bezier(.45, 0, .2, 1)' }
+            { duration: 700, easing: 'cubic-bezier(.45, 0, .2, 1)' }
           );
         });
         // fall back to a timer in case the tab is backgrounded and animations stop advancing
-        await Promise.race([Promise.all(anims.map(a => a.finished.catch(() => {}))), sleep(1100)]);
+        await Promise.race([Promise.all(anims.map(a => a.finished.catch(() => {}))), sleep(850)]);
         anims.forEach(a => { try { a.finish(); } catch {} });
         movers.forEach(({ el }) => { el.style.zIndex = ''; el.classList.remove('flying'); });
       }
